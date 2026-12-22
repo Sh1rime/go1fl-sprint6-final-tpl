@@ -10,6 +10,7 @@ import (
 func main() {
 	logServer := log.New(os.Stdout, `serv `, log.LstdFlags|log.Lshortfile)
 	serv := server.CreateServer(logServer)
+	logServer.Println(serv.Server.Addr)
 	if err := serv.Server.ListenAndServe(); err != nil {
 		logServer.Fatal(err)
 	}
